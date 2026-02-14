@@ -1,0 +1,1095 @@
+/* --- 1. ESTILOS GENERALES Y DE CUERPO --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #FFF8F9; 
+            font-family: 'Montserrat', sans-serif; 
+            color: #222222; 
+            padding: 40px 15px 10px; 
+            overflow-x: hidden;
+        }
+        .container { 
+            width: 90%; 
+            max-width: 1000px; 
+            margin: 20px auto; 
+        }
+        h1, .h1-style { 
+            font-family: 'Dancing Script', cursive; 
+            color: #D81B60; 
+            font-size: 3.8em; 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+
+        /* --- 2. SECCIONES INICIALES (HEADER Y JUEGO) --- */
+        /* --- 2. SECCIONES INICIALES (HEADER Y JUEGO) - SOLUCIÓN ADAPTABLE --- */
+
+.ransom-header {
+    text-align: center;
+    margin-bottom: 40px;
+    /* Flexbox para manejar las PALABRAS como bloques */
+    display: flex;
+    flex-wrap: wrap; /* Permite que el div de 'Birthday' se mueva abajo */
+    justify-content: center; /* Centra las palabras/líneas */
+    align-items: center; /* Alinea verticalmente por si hay saltos de línea */
+    gap: 0 20px; /* Espacio horizontal entre 'Happy' y 'Birthday' */
+}
+
+.word {
+    /* Esto es clave: cada palabra es un contenedor que NO se rompe por dentro */
+    display: flex;
+    flex-wrap: nowrap; /* Impide que las letras de una palabra se separen */
+}
+
+/* Los estilos para las letras individuales casi no cambian */
+.ransom-header span {
+    font-family: 'Special Elite', monospace;
+    padding: 5px 8px;
+    font-size: 2.5em; /* Tamaño base */
+    color: black;
+    display: inline-block;
+}
+
+.ransom-header .word span:nth-child(odd) {
+    background-color: #fefefe;
+    transform: rotate(-3deg);
+}
+
+.ransom-header .word span:nth-child(even) {
+    background-color: #f0f0f0;
+    transform: rotate(2deg);
+}
+
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    .ransom-header span {
+        font-size: 2em;
+        padding: 4px 7px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ransom-header {
+        gap: 10px 5px; /* Reducimos el espacio entre palabras y líneas en móviles */
+    }
+    .ransom-header span {
+        font-size: 1.8em; /* Hacemos la fuente un poco más pequeña en móviles */
+        padding: 3px 6px;
+    }
+}
+
+        
+        #name-game-container { 
+            text-align: center; 
+            padding: 40px 20px; 
+            background-color: white; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            margin-bottom: 40px; 
+        }
+        #name-game-container h2 { 
+            font-family: 'Caveat', cursive; 
+            font-size: 2em; 
+        }
+        .letter-slots, .letter-tiles { 
+            margin: 20px 0; 
+        }
+        .slot, .tile { 
+            display: inline-block; 
+            width: 50px; 
+            height: 50px; 
+            margin: 5px; 
+            border: 2px solid #FFC0CB; 
+            border-radius: 5px; 
+            font-size: 2em; 
+            line-height: 50px; 
+            text-align: center; 
+        }
+        .tile { 
+            background-color: #f0f0f0; 
+            cursor: pointer; 
+            transition: background-color 0.2s; 
+        }
+        .tile:hover { 
+            background-color: #D81B60; 
+            color: white; 
+        }
+
+        /* --- 3. CONTENIDO PRINCIPAL --- */
+        #main-content { 
+            display: none; 
+            animation: fadeIn 1s; 
+        }
+        @keyframes fadeIn { 
+            from { opacity: 0; } 
+            to { opacity: 1; } 
+        }
+        .intro-text { 
+            text-align: center; 
+            font-size: 1.2em; 
+            max-width: 700px; 
+            margin: 0 auto 80px auto; 
+            line-height: 1.7; 
+        }
+        
+        #friendship-counter { 
+            text-align: center; 
+            margin: 40px auto 80px auto; 
+        }
+        .heart { 
+            font-size: 4em; 
+            color: #D81B60; 
+            position: relative; 
+            display: inline-block; 
+            animation: pulse 1.5s infinite; 
+        }
+        @keyframes pulse { 
+            0% { transform: scale(1); } 
+            50% { transform: scale(1.05); } 
+            100% { transform: scale(1); } 
+        }
+        
+        #time-display { 
+            margin-top: 15px; 
+            font-size: 1.2em; 
+            line-height: 1.6; 
+        }
+        #time-display span { 
+            font-weight: bold; 
+            color: #E91E63; 
+        }
+
+        /* --- 4. LÍNEA DE TIEMPO (CENTRADO PERFECTO) --- */
+       /* Contenedor para evitar que los iconos se amontonen */
+.timeline-container {
+    position: relative;
+    padding: 100px 0; /* Espacio vital para corazón e infinito */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Línea punteada central */
+.timeline {
+    position: relative;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    border-left: 3px dashed #FFC0CB;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Iconos Superior e Inferior */
+.timeline-endpoint {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    line-height: 1;
+}
+
+.top-icon {
+    top: -20px;
+    font-size: 3.5rem;
+    filter: drop-shadow(0 0 15px rgba(216, 27, 96, 0.4));
+    animation: heartbeat 1.5s infinite;
+}
+
+.bottom-icon {
+    bottom: -40px;
+    font-size: 4.5rem;
+    color: #D81B60;
+    filter: drop-shadow(0 0 10px rgba(216, 27, 96, 0.3));
+}
+
+/* Eventos y Tarjetas */
+.timeline-event {
+    position: relative;
+    width: 50%;
+    margin-bottom: 60px; /* Separación entre tarjetas */
+    z-index: 5;
+}
+
+.left { left: 0; padding-right: 50px; text-align: right; }
+.right { left: 50%; padding-left: 50px; text-align: left; }
+
+/* Círculos Brillantes (Nodos) */
+.timeline-event::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #D81B60;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    top: 50%; /* <-- CAMBIADO */
+    transform: translateY(-50%); /* <-- AÑADIDO */
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(216, 27, 96, 0.8); /* Brillo intenso */
+}
+
+.left::after { right: -12px; }
+.right::after { left: -12px; }
+
+/* Conectores horizontales sutiles */
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    top: 50%; /* <-- CAMBIADO */
+    transform: translateY(-50%); /* <-- AÑADIDO */
+    width: 40px;
+    height: 2px;
+    background: #FFC0CB;
+    z-index: 1;
+}
+.left .timeline-content::before { right: -40px; }
+.right .timeline-content::before { left: -40px; }
+
+/* Tarjetas */
+.timeline-content {
+    position: relative;
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255, 192, 203, 0.2);
+}
+
+.timeline-content h3 {
+    margin: 0 0 10px 0;
+    font-family: 'Caveat', cursive;
+    font-size: 2.2rem;
+    color: #D81B60;
+}
+
+/* Animación Corazón */
+@keyframes heartbeat {
+    0% { transform: translateX(-50%) scale(1); }
+    15% { transform: translateX(-50%) scale(1.2); }
+    30% { transform: translateX(-50%) scale(1); }
+}
+
+/* Responsive para Móvil */
+@media screen and (max-width: 768px) {
+    .timeline::after, .timeline-endpoint { left: 30px; transform: none; }
+    .top-icon { left: 12px; }
+    .bottom-icon { left: 5px; }
+    .timeline-event { width: 100%; padding-left: 70px !important; padding-right: 20px !important; text-align: left !important; }
+    .timeline-event::after { left: 21px !important; }
+    .timeline-content::before { display: none; }
+}
+        
+        /* --- 5. TRIBUTO FINAL Y TARJETAS (LAYOUT PERFECTO) --- */
+        .tribute-section-container { 
+            margin-top: 100px; 
+        }
+        
+        .tribute-section { 
+            display: flex; 
+            flex-wrap: nowrap;
+            gap: 50px; 
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px; 
+        }
+        
+        .puzzle-container { 
+            flex: 0 0 auto;
+            min-width: 320px; 
+            max-width: 380px;
+            text-align: center; 
+        }
+        
+        .tribute-instruction { 
+            font-family: 'Caveat', cursive; 
+            font-size: 1.5em; 
+            color: #E91E63; 
+            margin-bottom: 20px;
+        }
+        
+        /* ROMPECABEZAS 3x3 */
+        #puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px;
+            margin: 20px auto;
+            width: fit-content;
+        }
+        
+        .puzzle-piece {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #D81B60 0%, #E91E63 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .puzzle-piece.revealed {
+            background: white;
+            border: 2px solid #FFC0CB;
+        }
+        
+        .puzzle-piece .piece-number {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .puzzle-piece.revealed .piece-number {
+            display: none;
+        }
+        
+        .puzzle-piece .piece-text {
+            display: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85em;
+            color: #333;
+            padding: 10px;
+            text-align: center;
+            line-height: 1.3;
+        }
+        
+        .puzzle-piece.revealed .piece-text {
+            display: block;
+        }
+        
+        #puzzle-message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            min-height: 60px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 1.1em;
+            color: #D81B60;
+            font-weight: 500;
+        }
+        
+        /* TARJETAS 2x2 - TAMAÑO PERFECTO */
+        .cards-section-flex {
+            flex: 0 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 180px);
+            grid-template-rows: repeat(2, 240px);
+            gap: 20px;
+            justify-content: center;
+            align-content: center;
+            grid-template-columns: repeat(2, 1fr); 
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        
+        .card { 
+            aspect-ratio: 1 / 1;
+            background-color: transparent; 
+            width: 100%; 
+            height: 100%; 
+            perspective: 1000px; 
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card:focus {
+    transform: scale(1.05);
+}
+        
+        .card-inner { 
+            position: relative; 
+            width: 100%; 
+            height: 100%; 
+            transition: transform 0.8s; 
+            transform-style: preserve-3d;
+            border-radius: 12px;
+        }
+        
+        .card.is-flipped .card-inner { 
+            transform: rotateY(180deg); 
+        }
+        
+        .card-front, .card-back { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            backface-visibility: hidden; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 15px;
+        }
+        
+        .card-front { 
+            background: linear-gradient(135deg, #D81B60 0%, #E91E63 100%);
+            color: white; 
+            font-size: 1.4em; 
+            font-family: 'Dancing Script', cursive; 
+            padding: 15px;
+            font-weight: 700;
+        }
+        
+        .card-back { 
+            background-color: white; 
+            transform: rotateY(180deg); 
+            padding: 18px;
+            border: 2px solid #FFC0CB;
+        }
+        
+        .card-back p {
+            font-size: 0.9em;
+            line-height: 1.4;
+            color: #333;
+        }
+
+        /* --- SOPA DE LETRAS (RESPONSIVE Y TÁCTIL) --- */
+
+/* --- SOPA DE LETRAS (VERSIÓN RESPONSIVE DEFINITIVA) --- */
+
+#word-search-container {
+    margin-top: 80px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    overflow: hidden; /* Evita desbordamientos internos */
+}
+
+#word-search-game {
+    display: flex;
+    flex-direction: column; /* Diseño apilado para móviles primero */
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+}
+
+/* El contenedor de la sopa de letras */
+#wordsearch-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    border: 2px solid #FFC0CB;
+    user-select: none;
+    
+    /* --- CLAVE DE LA ADAPTABILIDAD --- */
+    width: 90vw;       /* Ocupa el 90% del ancho de la pantalla */
+    max-width: 400px;  /* Pero nunca será más grande que 400px */
+    aspect-ratio: 1 / 1; /* Siempre se mantendrá cuadrado */
+}
+
+.grid-cell {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-size: clamp(8px, 2.5vw, 16px); /* Fuente dinámica */
+    font-weight: bold;
+}
+
+.grid-cell.selecting { background-color: #FFC0CB; }
+.grid-cell.found { background-color: #D81B60; color: white; }
+
+/* Lista de palabras adaptable */
+#word-list {
+    order: 2; /* Siempre debajo de la cuadrícula en el flujo inicial */
+    width: 100%;
+    max-width: 500px;
+}
+
+#word-list ul {
+    list-style: none;
+    padding: 0 10px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6em;
+    display: flex;
+    flex-wrap: wrap; /* Las palabras saltan de línea */
+    justify-content: center; /* Se centran en su contenedor */
+    gap: 8px 15px;
+}
+
+#word-list li.found {
+    text-decoration: line-through;
+    color: #aaa;
+    transition: color 0.5s;
+}
+
+
+/* --- Media Query para pantallas más grandes (Tablets y Escritorio) --- */
+@media (min-width: 800px) {
+    #word-search-game {
+        flex-direction: row; /* Diseño lado a lado */
+        align-items: flex-start;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    #word-list {
+        order: 1; /* Lista a la izquierda */
+        flex-basis: 220px;
+        flex-grow: 0;
+        max-width: 250px;
+    }
+
+    #wordsearch-grid {
+        order: 2; /* Cuadrícula a la derecha */
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .grid-cell {
+        font-size: clamp(12px, 1.5vw, 18px); /* Fuente para escritorio */
+    }
+
+    #word-list ul {
+        font-size: 1.8em;
+        justify-content: flex-start;
+    }
+}
+
+
+
+        
+        /* --- 6. MODAL DE ACERTIJOS Y OTROS --- */
+        .interactive-riddle { 
+            color: #E91E63; 
+            font-weight: bold; 
+            border-bottom: 2px dashed #FFC0CB; 
+            cursor: pointer; 
+        }
+        .reward-image { 
+            display: none; 
+            max-width: 100%; 
+            margin: 20px auto; 
+            border-radius: 5px; 
+            animation: fadeIn 0.5s; 
+        }
+        .reward-image.visible { 
+            display: block; 
+        }
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+            backdrop-filter: blur(5px); 
+        }
+        .modal-content { 
+            background-color: #fefefe; 
+            margin: 15% auto; 
+            padding: 30px; 
+            width: 90%; 
+            max-width: 500px; 
+            border-radius: 10px; 
+            text-align: center;
+        }
+        .modal-content h3 { 
+            font-size: 1.5em; 
+            color: #D81B60; 
+        }
+        .modal-content input { 
+            width: 80%; 
+            padding: 12px; 
+            margin: 20px 0; 
+            font-size: 1em; 
+        }
+        .modal-content button { 
+            background-color: #D81B60; 
+            color: white; 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+        }
+        .close-button { 
+            color: #aaa; 
+            float: right; 
+            font-size: 30px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transform: translateY(-15px);
+        }
+        .signature { 
+            text-align: center; 
+            margin-top: 100px; 
+            font-family: 'Caveat', cursive; 
+            font-size: 3em; 
+            color: #D81B60; 
+        }
+        
+        /* --- 7. RESPONSIVE --- */
+        @media (max-width: 1100px) {
+            .tribute-section {
+                gap: 30px;
+            }
+            
+            #puzzle-grid {
+                grid-template-columns: repeat(3, 90px);
+                grid-template-rows: repeat(3, 90px);
+            }
+            
+            .puzzle-piece {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .cards-section-flex {
+                grid-template-columns: repeat(2, 170px);
+                grid-template-rows: repeat(2, 230px);
+                gap: 18px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            /* En tablets: Layout vertical */
+            .tribute-section {
+                flex-direction: column;
+                align-items: center;
+                gap: 50px;
+            }
+            
+            .cards-section-flex {
+                grid-template-columns: repeat(2, 180px);
+                grid-template-rows: repeat(2, 240px);
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Timeline vertical */
+            .timeline { 
+                padding-left: 50px; 
+            }
+            
+            .timeline::after { 
+                left: 30px !important;
+                margin-left: 0;
+            }
+            
+            .timeline-event { 
+                width: 100%;
+                padding-right: 0 !important;
+                padding-left: 50px !important;
+            }
+            
+            .left, .right { 
+                left: 0 !important;
+                padding-left: 50px !important;
+                padding-right: 0 !important;
+            }
+            
+            .left::after, .right::after { 
+                left: 20px !important;
+                right: auto !important;
+            }
+            
+            h1, .h1-style { 
+                font-size: 2.5em; 
+            }
+            
+            .timeline-content h3 { 
+                font-size: 1.8em; 
+            }
+            
+            .card-front {
+                font-size: 1.3em;
+            }
+            
+            .cards-section-flex {
+                grid-template-columns: repeat(2, 160px);
+                grid-template-rows: repeat(2, 220px);
+                gap: 15px;
+            }
+            
+            .tribute-section { 
+                flex-direction: column; 
+                gap: 40px;
+            }
+            
+            #puzzle-grid {
+                grid-template-columns: repeat(3, 80px);
+                grid-template-rows: repeat(3, 80px);
+                gap: 4px;
+            }
+            
+            .puzzle-piece {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .puzzle-piece .piece-text {
+                font-size: 0.75em;
+                padding: 5px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            /* Tarjetas en columna única para móviles muy pequeños */
+            .cards-section-flex {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 240px);
+                gap: 20px;
+                max-width: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .ransom-header span { 
+                font-size: 1.8em; 
+            }
+            
+            h1, .h1-style { 
+                font-size: 2em; 
+            }
+            
+            .intro-text {
+                font-size: 1em;
+            }
+            
+            #puzzle-grid {
+                grid-template-columns: repeat(3, 70px);
+                grid-template-rows: repeat(3, 70px);
+            }
+            
+            .puzzle-piece {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .puzzle-piece .piece-number {
+                font-size: 2em;
+            }
+        }
+
+        /* ... (tu código existente no cambia, pero he añadido un bloque nuevo dentro de las media queries existentes) ... */
+@media (max-width: 768px) {
+    /* ... (tus otros estilos responsive aquí) ... */
+
+    /* NUEVO: Estilos responsive para Raspa y Gana */
+    .scratch-cards-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+
+/* *--- 8. NUEVA SECCIÓN: RASPA Y GANA ---* */
+#bonus-section {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.scratch-cards-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.scratch-card {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    cursor: grab;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.scratch-card:active {
+    cursor: grabbing;
+}
+
+.prize-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    z-index: 1;
+}
+
+#scratch-canvas-1,
+#scratch-canvas-2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    border-radius: 10px;
+}
+
+/* *--- EFECTO DE BRILLO PARA TARJETAS RASPADORAS ---* */
+.scratch-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Empieza fuera de la vista */
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(
+        to right, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.925) 50%, 
+        transparent 100%
+    );
+    transform: skewX(-25deg); /* Inclina el brillo */
+    z-index: 3; /* Se asegura que esté sobre el canvas dorado */
+    animation: shine-effect 3.5s infinite; /* Llama a la animación */
+    animation-delay: 1s; /* Pequeña pausa antes de empezar */
+}
+
+@keyframes shine-effect {
+    0% {
+        left: -100%;
+    }
+    50% {
+        left: 120%; /* Pasa por completo sobre la tarjeta */
+    }
+    100% {
+        left: 120%; /* Mantiene el final para crear una pausa */
+    }
+}
+
+
+/* *--- 9. EFECTO LLUVIA DE CORAZONES ---* */
+#heart-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none; /* Para que no interfiera con los clics */
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.heart-particle {
+    position: absolute;
+    top: -5vh; /* Empieza fuera de la pantalla */
+    font-size: 1.5rem;
+    animation: fall linear;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- ESTILOS PARA EL BOTÓN DE ACEPTAR --- */
+.accept-button {
+    margin-top: 15px; /* Espacio por encima del botón */
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    background-color: #D81B60; /* Color principal de tu tema */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.accept-button:hover {
+    background-color: #AD1457; /* Un tono más oscuro al pasar el ratón */
+    transform: scale(1.05); /* Ligeramente más grande al pasar el ratón */
+}
+
+/* Estilo para cuando el botón está desactivado */
+.accept-button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- ESTILOS PARA LA NOTITA EMERGENTE (MODAL) --- */
+
+/* 1. El fondo oscuro que cubre toda la pantalla */
+.custom-alert-overlay {
+    position: fixed; /* Se queda fijo en la pantalla */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fondo negro semitransparente */
+    display: none; /* Oculto por defecto */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Asegura que esté por encima de todo */
+    animation: fadeIn 0.3s ease; /* Animación de entrada */
+}
+
+/* 2. El contenedor blanco del mensaje */
+.custom-alert-content {
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    font-family: 'Montserrat', sans-serif;
+    max-width: 350px; /* Ancho máximo */
+    transform: scale(0.7);
+    animation: zoomIn 0.3s forwards;
+}
+
+/* 3. El icono del corazón en la parte superior */
+.custom-alert-icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+    animation: beat 1s infinite;
+}
+
+/* 4. El texto del mensaje */
+.custom-alert-content p {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* 5. El botón para cerrar la notita */
+#close-alert-btn {
+    padding: 12px 30px;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    background-color: #D81B60; /* El mismo color de tu tema */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#close-alert-btn:hover {
+    transform: scale(1.05);
+}
+
+/* --- Animaciones para el Modal --- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* --- INICIO: CÓDIGO PARA RESPONSIVIDAD --- */
+
+/* --- 1. Tarjetas de Raspa y Gana Responsivas --- */
+/* Hacemos que el contenedor de las tarjetas sea flexible y permita que los elementos se apilen. */
+.scratch-cards-container {
+    display: flex; /* Activa el modo flexible */
+    flex-wrap: wrap; /* Permite que las tarjetas pasen a la línea de abajo si no caben */
+    justify-content: center; /* Centra las tarjetas horizontalmente */
+    gap: 20px; /* Añade un espacio uniforme entre las tarjetas */
+}
+
+/* --- 2. Sopa de Letras Responsiva --- */
+
+/* A. Diseño base del contenedor del juego (para pantallas grandes) */
+#word-search-game {
+    display: flex; /* Coloca la sopa de letras y la lista de palabras una al lado de la otra */
+    justify-content: center; /* Centra los elementos */
+    align-items: center; /* Alinea los elementos en la parte superior */
+    gap: 40px; /* Espacio entre la sopa y la lista */
+    flex-wrap: wrap; /* Permite que se apilen si es necesario */
+}
+
+/* B. Estilos para la lista de palabras (para que se vea bien en cualquier tamaño) */
+#word-list {
+    flex-basis: 200px; /* Define un ancho base para la lista */
+    flex-grow: 1; /* Permite que crezca si hay espacio */
+    max-width: 300px;
+}
+
+#word-list ul {
+    display: flex; /* Convierte la lista en un contenedor flexible */
+    flex-wrap: wrap; /* Las palabras se ajustarán en varias líneas */
+    justify-content: center; /* Centra las palabras */
+    gap: 10px 15px; /* Espacio vertical y horizontal entre las palabras */
+    padding: 0; /* Elimina el relleno por defecto de la lista */
+    list-style: none; /* Elimina los puntos de la lista */
+}
+
+#word-list li {
+    text-align: center;
+}
+
+
+/* C. Media Query: La magia para pantallas pequeñas (móviles) */
+/* Estas reglas SÓLO se aplican si el ancho de la pantalla es de 800px o menos. */
+@media (max-width: 800px) {
+    #word-search-game {
+        /* Cambiamos la dirección: ahora los elementos se apilan verticalmente */
+        flex-direction: column;
+        align-items: center; /* Centramos todo */
+        gap: 30px; /* Reducimos el espacio */
+    }
+
+    #word-list {
+        /* Hacemos que la lista de palabras se mueva DEBAJO de la sopa de letras */
+        order: 2; /* Cambia el orden visual, poniendo la lista en segundo lugar */
+        max-width: 100%; /* Permite que la lista ocupe todo el ancho disponible */
+    }
+
+    #wordsearch-grid {
+        order: 1; /* Asegura que la sopa de letras aparezca primero */
+    }
+
+    /* Ajustamos el tamaño de la fuente de la cabecera para que no sea tan grande en móviles */
+    #word-search-container .h1-style {
+        font-size: 2.2em !important;
+    }
+}
+
+
+
+/* --- FIN: CÓDIGO PARA RESPONSIVIDAD --- */
+

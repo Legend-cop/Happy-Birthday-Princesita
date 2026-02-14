@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Regalo Muy Especial para Ti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&family=Caveat:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="ransom-header">
+    <div class="word">
+        <span>H</span><span>a</span><span>p</span><span>p</span><span>y</span>
+    </div>
+    <div class="word">
+        <span>B</span><span>i</span><span>r</span><span>t</span><span>h</span><span>d</span><span>a</span><span>y</span>
+    </div>
+</header>
+
+    
+    <div id="name-game-container">
+        <h2>Para desbloquear tu regalo, escribe tu nombre...</h2>
+        <div class="letter-slots" id="letter-slots"></div>
+        <div class="letter-tiles" id="letter-tiles"></div>
+    </div>
+
+    <div id="main-content">
+        <h1>¡Lo lograste! Ahora sí, el viaje comienza...</h1>
+        
+        <div id="friendship-counter">
+            <div class="heart">❤</div>
+            <div id="time-display">Calculando nuestra amistad...</div>
+        </div>
+        
+        <p class="intro-text">He construido este rincón solo para ti. Un viaje a través de los recuerdos que aunque pocos, los guardé. ¡Prepárate!</p>
+     
+        
+    <div class="timeline-container">
+    <div class="timeline-endpoint top-icon">❤️</div>
+    <div class="timeline">
+            <div class="timeline-event left">
+                <div class="timeline-content">
+                    <h3>2023 - El Comienzo</h3>
+                    <p>En un inicio no te vi con los mismos ojos pero luego me enseñaste que: "Mi lugar favorito es a tu lado". Quizás en <span class="interactive-riddle" data-riddle-question="¿Cuál es el nombre de la iglesia?" data-riddle-answer="Sinaí" data-reward-id="img-reward-1">esa iglesia ...</span></p>
+                    <img id="img-reward-1" class="reward-image" src="Imagen 2.jpg" alt="Recompensa del Acertijo">
+                </div>
+            </div>
+            
+            <div class="timeline-event right">
+                <div class="timeline-content">
+                    <h3>Aquel Viaje Inolvidable</h3>
+                    <p>No podre olvidar cuando me llevaron a tu <span class="interactive-riddle" data-riddle-question="¿Era un bosque de?" data-riddle-answer="Pinos" data-reward-id="img-reward-2">finca...</span></p>
+                    <img id="img-reward-2" class="reward-image" src="Momento.jpg" alt="Recompensa del Acertijo">
+                </div>
+            </div>
+            
+            <div class="timeline-event left">
+                <div class="timeline-content">
+                    <h3>Un Momento Especial</h3>
+                    <p>Salimos al centro comercial y aunque fue raro, lo <span class="interactive-riddle" data-riddle-question="¿Qué hicimos juntos en el centro comercial?" data-riddle-answer="Comer helados" data-reward-id="img-reward-3">disfrute</span> a tu lado.</p>
+                    <img id="img-reward-3" class="reward-image" src="Helados.jpg" alt="Recompensa del Acertijo">
+                </div>
+            </div>
+            
+            <div class="timeline-event right">
+                <div class="timeline-content">
+                    <h3>Celebración</h3>
+                    <p>Nunca olvidare esa mirada que me dio a conocer las estrellas en aquella tensa <span class="interactive-riddle" data-riddle-question="Fue una celebración grandiosa: ¿Qué evento fue?" data-riddle-answer="Tus 15 años" data-reward-id="vid-reward-1">noche</span>... Tus ojos brillaron tanto que opacaron la oscuridad.</p>
+                    <video id="vid-reward-1" class="reward-image" src="Video Project.mp4" controls style="margin-top: 15px;"></video>
+                </div>
+            </div>
+            <div class="timeline-endpoint bottom-icon">∞</div>
+        </div>
+
+        <div class="tribute-section-container">
+            <h1 class="h1-style">Un Tributo a Ti: Por Dentro y Por Fuera</h1>
+            
+            <div class="tribute-section">
+                <div class="puzzle-container">
+                    <p class="tribute-instruction">Haz clic en cada pieza del rompecabezas...</p>
+                    <div id="puzzle-grid">
+                        <div class="puzzle-piece" data-text="Tu forma de reír es contagiosa y única">
+                            <span class="piece-number">1</span>
+                            <span class="piece-text">Tu forma de reír es contagiosa y única</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Tus ojos brillan con determinación">
+                            <span class="piece-number">2</span>
+                            <span class="piece-text">Tus ojos brillan como luceros</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Tu sonrisa ilumina cualquier lugar">
+                            <span class="piece-number">3</span>
+                            <span class="piece-text">Tu sonrisa ilumina cualquier lugar</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Admiro tu estilo personal">
+                            <span class="piece-number">4</span>
+                            <span class="piece-text">Admiro tu estilo personal</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Tu manera de expresarte es hermosa">
+                            <span class="piece-number">5</span>
+                            <span class="piece-text">Tu manera de expresarte es hermosa</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Tienes una energía especial">
+                            <span class="piece-number">6</span>
+                            <span class="piece-text">Tienes una energía especial</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Tu presencia es un regalo">
+                            <span class="piece-number">7</span>
+                            <span class="piece-text">Tu presencia es un regalo</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Eres única en todos los sentidos">
+                            <span class="piece-number">8</span>
+                            <span class="piece-text">Eres única en todos los sentidos</span>
+                        </div>
+                        <div class="puzzle-piece" data-text="Tu belleza va más allá de lo físico">
+                            <span class="piece-number">9</span>
+                            <span class="piece-text">Tu belleza va más allá de lo físico</span>
+                        </div>
+                    </div>
+                    <div id="puzzle-message">
+                        <p>Descubre los mensajes...</p>
+                    </div>
+                </div>
+                
+                <div class="cards-section-flex">
+                    <div class="card">
+                        <div class="card-inner">
+                            <div class="card-front">Tu Alegría</div>
+                            <div class="card-back">
+                                <p>Admiro cómo tu risa puede iluminar cualquier momento.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-inner">
+                            <div class="card-front">Tu Fortaleza</div>
+                            <div class="card-back">
+                                <p>Me inspira la fuerza con la que enfrentas cada desafío.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-inner">
+                            <div class="card-front">Tu Lealtad</div>
+                            <div class="card-back">
+                                <p>Sé que puedo contar contigo para lo que sea, y esa confianza no tiene precio.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-inner">
+                            <div class="card-front">Tu Inteligencia</div>
+                            <div class="card-back">
+                                <p>Admiro cómo ves el mundo de una forma única y brillante.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="word-search-container">
+            <h1 class="h1-style" style="font-size: 3em;">El Juego Final: Descúbrete</h1>
+            <p style="text-align: center; margin-bottom: 30px;">Encuentra las palabras que te definen.</p>
+            <div id="word-search-game">
+                <div id="word-list"></div>
+                <div id="wordsearch-grid"></div>
+            </div>
+        </div>
+
+        <div id="heart-rain-container"></div>
+
+        <!-- *--- NUEVA SECCIÓN DE RASPA Y GANA ---* -->
+        <div id="bonus-section">
+            <h2 class="h1-style">Y por último... ¡Un Bono Extra!</h2>
+            <p class="intro-text" style="margin-bottom: 40px;">Usa el ratón o tu dedo para raspar y descubrir tus regalos.</p>
+            <div class="scratch-cards-container">
+                <!-- Tarjeta 1: Cambia el contenido de .prize-content -->
+                <div class="scratch-card">
+                    <div class="prize-content">
+                        <p style="font-family: 'Caveat', cursive; font-size: 2.5em; color: #D81B60; margin-bottom: 10px;">Vale por:</p>
+                        <p style="font-weight: bold; font-size: 1.1em;">Invitación comida</p>
+
+                        <button id="accept-invitation-btn" class="accept-button">¿Aceptas?</button>
+                    </div>
+                    <canvas id="scratch-canvas-1" width="300" height="200"></canvas>
+                </div>
+                <!-- Tarjeta 2: Cambia el contenido de .prize-content -->
+                <div class="scratch-card">
+                    <div class="prize-content">
+                        <p style="font-family: 'Caveat', cursive; font-size: 2.5em; color: #D81B60; margin-bottom: 10px;">Vale por:</p>
+                        <p style="font-size: 1.2em; font-weight: bold;">Bono de regalo sorpresa</p>
+                    </div>
+                    <canvas id="scratch-canvas-2" width="300" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        <!-- *--- FIN DE LA NUEVA SECCIÓN ---* -->
+        
+        <div class="signature">Con todo mi cariño,<br>D_Mendoza</div>
+    </div>
+</div>
+
+<div id="riddle-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h3 id="modal-question-title">¡Acertijo!</h3>
+        <p id="modal-question"></p>
+        <input type="text" id="modal-answer-input" placeholder="Escribe tu respuesta...">
+        <button id="modal-submit-button">Responder</button>
+    </div>
+</div>
+
+<!-- --- INICIO: Notita Emergente Personalizada --- -->
+<div id="custom-alert-modal" class="custom-alert-overlay">
+    <div class="custom-alert-content">
+        <div class="custom-alert-icon">💖</div>
+        <p>Si, aceptas ¡Buscame!</p>
+        <button id="close-alert-btn">Bueno</button>
+    </div>
+</div>
+<!-- --- FIN: Notita Emergente Personalizada --- -->
+
+
+<script src="script.js"></script>
+</body>
+</html>
